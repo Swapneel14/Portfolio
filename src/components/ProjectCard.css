@@ -1,0 +1,335 @@
+
+/* =================================
+   PROJECT CARD
+================================= */
+
+.project-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 18px;
+    border: 1px solid rgba(115, 188, 232, 0.15);
+
+    background: linear-gradient(
+        135deg,
+        rgba(30, 53, 79, 0.95),
+        #0f1e33
+    );
+
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.15);
+
+    transition:
+        transform 0.45s ease,
+        border-color 0.45s ease,
+        box-shadow 0.45s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-9px);
+    border-color: rgba(115, 188, 232, 0.55);
+
+    box-shadow:
+        0 25px 55px rgba(0, 0, 0, 0.3),
+        0 0 25px rgba(115, 188, 232, 0.07);
+}
+
+
+/* =================================
+   IMAGE
+================================= */
+
+.project-image-container {
+    position: relative;
+    height: 280px;
+    overflow: hidden;
+    background: #14243a;
+}
+
+.project-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+
+    transition:
+        transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1),
+        filter 0.6s ease;
+}
+
+.project-card:hover .project-image {
+    transform: scale(1.07);
+    filter: brightness(0.65);
+}
+
+
+/* Image overlay */
+
+.project-image-overlay {
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+
+    opacity: 0;
+    transform: translateY(12px);
+
+    transition: all 0.45s ease;
+}
+
+.project-card:hover .project-image-overlay {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.project-image-overlay svg {
+    color: #73bce8;
+}
+
+
+/* Project number */
+
+.project-number {
+    position: absolute;
+    top: 17px;
+    left: 17px;
+
+    padding: 7px 12px;
+    border-radius: 7px;
+
+    color: white;
+    font-size: 11px;
+    letter-spacing: 1px;
+
+    background: rgba(16, 27, 48, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+
+    backdrop-filter: blur(12px);
+}
+
+
+/* =================================
+   CONTENT
+================================= */
+
+.project-content {
+    padding: 27px;
+}
+
+.project-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.project-category {
+    color: #73bce8;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.project-name {
+    margin-top: 9px;
+
+    color: #f1f5fa;
+    font-size: 26px;
+    font-weight: 750;
+    letter-spacing: -0.8px;
+
+    transition: color 0.3s ease;
+}
+
+.project-card:hover .project-name {
+    color: #73bce8;
+}
+
+.project-heading-arrow {
+    color: rgba(115, 188, 232, 0.5);
+    transition: all 0.35s ease;
+}
+
+.project-card:hover .project-heading-arrow {
+    color: #e99a69;
+    transform: translate(4px, -4px);
+}
+
+
+/* =================================
+   DESCRIPTION
+================================= */
+
+.project-description {
+    margin-top: 17px;
+
+    color: rgba(225, 237, 249, 0.65);
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+
+/* =================================
+   TECHNOLOGIES
+================================= */
+
+.project-technologies {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+
+    margin-top: 23px;
+}
+
+.tech-tag {
+    padding: 7px 11px;
+    border-radius: 6px;
+
+    color: #b7d7ed;
+    background: rgba(115, 188, 232, 0.05);
+    border: 1px solid rgba(115, 188, 232, 0.15);
+
+    font-size: 10px;
+    font-weight: 500;
+
+    transition: all 0.3s ease;
+}
+
+.tech-tag:hover {
+    transform: translateY(-4px);
+    color: white;
+
+    background: rgba(115, 188, 232, 0.15);
+    border-color: #73bce8;
+
+    box-shadow: 0 5px 15px rgba(115, 188, 232, 0.1);
+}
+
+
+/* =================================
+   ACTION BUTTONS
+================================= */
+
+.project-actions {
+    display: flex;
+    gap: 12px;
+
+    margin-top: 28px;
+}
+
+.project-btn {
+    position: relative;
+
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    padding: 13px 12px;
+    border-radius: 8px;
+
+    font-size: 12px;
+    font-weight: 650;
+    text-decoration: none;
+
+    transition: all 0.35s ease;
+}
+
+.project-btn svg {
+    flex-shrink: 0;
+}
+
+
+/* GitHub button */
+
+.github-btn {
+    color: white;
+    background: rgba(115, 188, 232, 0.05);
+    border: 1px solid rgba(115, 188, 232, 0.25);
+}
+
+.github-btn:hover {
+    transform: translateY(-4px);
+
+    background: rgba(115, 188, 232, 0.15);
+    border-color: #73bce8;
+
+    box-shadow: 0 8px 20px rgba(115, 188, 232, 0.1);
+}
+
+
+/* Demo button */
+
+.demo-btn {
+    color: #101b30;
+    background: #f1d6b8;
+    border: 1px solid transparent;
+}
+
+.demo-btn:hover {
+    transform: translateY(-4px);
+
+    background: #ffffff;
+
+    box-shadow: 0 8px 22px rgba(233, 154, 105, 0.2);
+}
+
+
+/* Button arrow animation */
+
+.project-btn svg:last-child {
+    transition: transform 0.3s ease;
+}
+
+.project-btn:hover svg:last-child {
+    transform: translate(3px, -3px);
+}
+
+
+/* =================================
+   RESPONSIVE
+================================= */
+
+@media (max-width: 640px) {
+    .project-image-container {
+        height: 220px;
+    }
+
+    .project-content {
+        padding: 21px;
+    }
+
+    .project-name {
+        font-size: 23px;
+    }
+
+    .project-description {
+        font-size: 12px;
+    }
+
+    .project-actions {
+        gap: 9px;
+    }
+
+    .project-btn {
+        gap: 6px;
+        padding: 12px 8px;
+        font-size: 11px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .project-card,
+    .project-image,
+    .project-image-overlay,
+    .project-btn,
+    .tech-tag {
+        transition: none;
+    }
+}
